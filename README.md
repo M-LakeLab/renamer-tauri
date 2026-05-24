@@ -1,7 +1,27 @@
-# Tauri + React + Typescript
+# Bulk Renamer
 
-This template should help get you started developing with Tauri, React and Typescript in Vite.
+Tauri + React + TypeScript + Rustで作成した、フォルダ内ファイルの一括リネームツールです。
 
-## Recommended IDE Setup
+## Features
 
-- [VS Code](https://code.visualstudio.com/) + [Tauri](https://marketplace.visualstudio.com/items?itemName=tauri-apps.tauri-vscode) + [rust-analyzer](https://marketplace.visualstudio.com/items?itemName=rust-lang.rust-analyzer)
+- フォルダ選択
+- ファイル一覧表示
+- prefix / suffix / 開始番号 / 桁数指定
+- リネーム前プレビュー
+- 一時ファイル名を利用した名前衝突回避
+- Rust側で実ファイル操作を実行
+
+## Tech Stack
+
+- Tauri v2
+- React
+- TypeScript
+- Rust
+- Vite
+- Tailwind CSS
+
+## Development
+
+```bash
+npm install
+npm run tauri dev

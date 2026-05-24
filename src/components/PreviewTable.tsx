@@ -1,4 +1,20 @@
-export function PreviewTable({ files, config }) {
+type FileItem = {
+    name: string;
+}
+
+type RenameConfig = {
+    prefix: string;
+    suffix: string;
+    start: number;
+    digits: number;
+}
+
+type PreviewTableProps = {
+    files: FileItem[];
+    config: RenameConfig;
+}
+
+export function PreviewTable({ files, config }: PreviewTableProps) {
     if (!files || files.length === 0) {
         return <p className="text-gray-500">フォルダを選択するとファイル一覧が表示されます</p>;
     }
@@ -17,7 +33,6 @@ export function PreviewTable({ files, config }) {
                 {files.map((file, i) => {
                     const parts = file.name.split(".");
                     const ext = parts.pop();
-                    const base = parts.join(".");
 
                     const num = String(config.start + i).padStart(config.digits, "0");
                     const after = `${config.prefix}${num}${config.suffix}.${ext}`;
